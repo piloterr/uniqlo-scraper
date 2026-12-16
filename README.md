@@ -14,7 +14,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Uniqlo Product API](#uniqlo-product-api) | `/v2/uniqlo/product` | 1 | Read a Uniqlo product for the UK or France. |
+| [Uniqlo Product API](#uniqlo-product-api) | `/v2/uniqlo/product` | 100 | Read a Uniqlo product for the UK or France. |
 
 ## Table of contents
 
@@ -46,7 +46,7 @@ pip install requests        # Python
 
 Read a Uniqlo product for the UK or France.
 
-`GET | POST https://api.piloterr.com/v2/uniqlo/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/uniqlo/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -189,7 +189,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/uniqlo/product` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/uniqlo/product` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Uniqlo API return?
 
