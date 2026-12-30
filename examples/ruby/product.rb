@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/uniqlo/product")
-uri.query = URI.encode_www_form('query' => 'https://www.uniqlo.com/uk/en/products/E494543-000/00')
+uri.query = URI.encode_www_form('query' => 'https://www.uniqlo.com/uk/en/products/E465185-000/00')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

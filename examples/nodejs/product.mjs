@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node product.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.uniqlo.com/uk/en/products/E494543-000/00",
+  "query": "https://www.uniqlo.com/uk/en/products/E465185-000/00",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/uniqlo/product?${params}`, {

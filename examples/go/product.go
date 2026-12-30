@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.uniqlo.com/uk/en/products/E494543-000/00")
+	params.Set("query", "https://www.uniqlo.com/uk/en/products/E465185-000/00")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/uniqlo/product?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

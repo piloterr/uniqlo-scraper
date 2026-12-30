@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Uniqlo Scraper API by Piloterr – scrape Uniqlo data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=uniqlo-scraper"><img src="images/banner.png" alt="Uniqlo Scraper API by Piloterr – scrape Uniqlo data as JSON" width="100%"></a>
 </p>
 
 # Uniqlo Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=uniqlo-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Uniqlo Scraper API** lets you extract public data from Uniqlo as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Uniqlo Product API** — Read a Uniqlo product for the UK or France.
+- **Uniqlo Product API** — Read one Uniqlo product from the UK or French store: price, sale price, colors, sizes, rating, composition and care.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Uniqlo Product API](#uniqlo-product-api) | `/v2/uniqlo/product` | 100 | Read a Uniqlo product for the UK or France. |
+| [Uniqlo Product API](#uniqlo-product-api) | `/v2/uniqlo/product` | 100 | Read one Uniqlo product from the UK or French store |
 
 ## Table of contents
 
@@ -30,7 +30,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=uniqlo-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -44,7 +44,7 @@ pip install requests        # Python
 
 ## Uniqlo Product API
 
-Read a Uniqlo product for the UK or France.
+Read one Uniqlo product from the UK or French store: price, sale price, colors, sizes, rating, composition and care.
 
 `GET | POST https://api.piloterr.com/v2/uniqlo/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -52,9 +52,9 @@ Read a Uniqlo product for the UK or France.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Product id such as E494543-000, or a uniqlo.com product URL. |
+| `query` | string | ✅ | Product id with its three digit suffix, such as E494543-000, or a uniqlo.com product URL. |
 | `country` | string | — | UK or FR. A URL on /uk/ or /fr/ selects the market itself. |
-| `return_page_source` | boolean | — | Return the commerce JSON instead of the parsed product. |
+| `return_page_source` | boolean | — | Return the raw JSON text of the Uniqlo product service in result instead of the parsed product. |
 
 ### Python example
 
@@ -67,7 +67,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/uniqlo/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.uniqlo.com/uk/en/products/E494543-000/00",
+        "query": "https://www.uniqlo.com/uk/en/products/E465185-000/00",
     },
     timeout=120,
 )
@@ -83,16 +83,31 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type UniqloProduct = {
   id?: string;
   url?: string;
+  care?: string;
   name?: string;
   brand?: string;
+  image?: string;
   price?: number;
+  sizes?: string[];
+  colors?: {
+    code?: string;
+    name?: string;
+    image?: string;
+  }[];
+  gender?: string;
+  rating?: number;
   country?: string;
   currency?: string;
+  composition?: string;
+  description?: string;
+  promo_price?: number;
+  rating_count?: number;
   price_display?: string;
+  promo_price_display?: unknown;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.uniqlo.com/uk/en/products/E494543-000/00",
+  "query": "https://www.uniqlo.com/uk/en/products/E465185-000/00",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/uniqlo/product?${params}`, {
@@ -113,7 +128,7 @@ POST https://api.piloterr.com/v2/uniqlo/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.uniqlo.com/uk/en/products/E494543-000/00"}
+{"query": "https://www.uniqlo.com/uk/en/products/E465185-000/00"}
 ```
 </details>
 
@@ -123,14 +138,39 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "E494543-000",
-  "url": "https://www.uniqlo.com/uk/en/products/E494543-000/00",
-  "name": "EZY Relaxed Jeans",
+  "id": "E465185-000",
+  "url": "https://www.uniqlo.com/uk/en/products/E465185-000/00",
+  "care": "Machine wash up to 40 degrees, gentle cycle, Dry Clean, Not suitable for tumble-drying.",
+  "name": "AIRism Cotton Oversized Crew Neck T-Shirt",
   "brand": "Uniqlo",
-  "price": 34.9,
+  "image": "https://image.uniqlo.com/UQ/ST3/gb/imagesgoods/465185/item/gbgoods_66_465185_3x4.jpg",
+  "price": 19.9,
+  "sizes": [
+    "XS",
+    "S"
+  ],
+  "colors": [
+    {
+      "code": "66",
+      "name": "BLUE",
+      "image": "https://image.uniqlo.com/UQ/ST3/gb/imagesgoods/465185/item/gbgoods_66_465185_3x4.jpg"
+    },
+    {
+      "code": "00",
+      "name": "WHITE",
+      "image": "https://image.uniqlo.com/UQ/ST3/gb/imagesgoods/465185/item/gbgoods_00_465185_3x4.jpg"
+    }
+  ],
+  "gender": "unisex",
+  "rating": 4.8,
   "country": "UK",
   "currency": "GBP",
-  "price_display": "£34.90"
+  "composition": "53% Cotton, 30% Polyester - Recycled Fiber, 17% Elastomultiester",
+  "description": "- Relaxed design with half-length sleeves, dropped shoulders, and an oversized cut.",
+  "promo_price": null,
+  "rating_count": 6885,
+  "price_display": "£19.90",
+  "promo_price_display": null
 }
 ```
 
@@ -138,14 +178,28 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `brand` | string |  |
-| `price` | number |  |
-| `country` | string |  |
-| `currency` | string |  |
-| `price_display` | string |  |
+| `id` | string | Product id. |
+| `url` | string | Product page address. |
+| `care` | string | Washing instructions. |
+| `name` | string | Product name in the language of the store. |
+| `brand` | string | Always Uniqlo. |
+| `image` | string | Picture of the first color. |
+| `price` | number | Base price. |
+| `sizes` | string[] | Size labels. |
+| `colors[]` | object[] | Colors with code, name and image. |
+| `colors[].code` | string |  |
+| `colors[].name` | string |  |
+| `colors[].image` | string |  |
+| `gender` | string | Gender category given by the store. |
+| `rating` | number | Average customer rating. |
+| `country` | string | Store read: UK or FR. |
+| `currency` | string | Currency code, GBP or EUR. |
+| `composition` | string | Materials. |
+| `description` | string | Long description without HTML, or null. |
+| `promo_price` | number | Reduced price lower than the base price, or null. |
+| `rating_count` | integer | Number of ratings. |
+| `price_display` | string | Base price with its currency sign. |
+| `promo_price_display` | null | Reduced price with its currency sign, or null. |
 
 ## Code examples in other languages
 
@@ -174,7 +228,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Uniqlo plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Uniqlo plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=uniqlo-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -190,11 +244,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/uniqlo/product` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/uniqlo/product` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=uniqlo-scraper) for plans.
 
 ### What data does the Uniqlo API return?
 
-Each endpoint returns structured JSON: **Uniqlo Product** — `id`, `url`, `name`, `brand`, `price`, `country`.
+Each endpoint returns structured JSON: **Uniqlo Product** — `id`, `url`, `care`, `name`, `brand`, `image`.
 
 ### Can I target a specific country or language?
 
@@ -237,20 +291,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=uniqlo-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=uniqlo-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=uniqlo-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=uniqlo-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Uniqlo is a trademark of its respective owner. This repository is not affiliated with or endorsed by Uniqlo. Examples are released under the MIT license.</sub>

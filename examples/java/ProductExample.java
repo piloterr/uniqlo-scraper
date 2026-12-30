@@ -14,7 +14,7 @@ public class ProductExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.uniqlo.com/uk/en/products/E494543-000/00");
+        String query = "query=" + enc("https://www.uniqlo.com/uk/en/products/E465185-000/00");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/uniqlo/product?" + query))

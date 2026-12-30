@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => 'https://www.uniqlo.com/uk/en/products/E494543-000/00',
+    'query' => 'https://www.uniqlo.com/uk/en/products/E465185-000/00',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/uniqlo/product?' . $params);
